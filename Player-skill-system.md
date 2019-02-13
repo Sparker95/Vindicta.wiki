@@ -3,7 +3,7 @@ Work in progress
 With this we want to create some sort of progression to keep the game-play interesting. The player needs to learn how to use certain things before he can use it or use it more efficiently.  
 
 ## Skill types
-* Vehicle handling
+* [Vehicle handling](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system#vehicle-handling)
 * Weapon Handling
 * Repair of vehicles
 * Medical
