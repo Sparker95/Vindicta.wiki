@@ -29,7 +29,11 @@ this can be increased depending on how much time you have spend with a certain g
 ### Lock-on
 Some weapons are more advanced, it might be fun to disable them or make them malfunction is away.
 
-##Repair of vehicles
+## Repair of vehicles
 You can only repair if your repair skill is high enough.
 
-##Medical
+## Medical
+
+## Explosives
+
+## UAV
