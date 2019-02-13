@@ -1,0 +1,35 @@
+# Player Skill System
+Work in progress
+With this we want to create some sort of progression to keep the game-play interesting. The player needs to learn how to use certain things before he can use it or use it more efficiently.  
+
+## Skill types
+* Vehicle handling
+* Weapon Handling
+* Repair of vehicles
+* Medical
+* Explosives
+* UAV
+
+## Vehicle handling
+Some vehicles are a bit overpowered so we might want to limit the usability in early game.
+### Getting in vehicles
+Make it harder to get into military vehicles.
+Add action to vehicles to search for a way in (apc/tanks/heli). You don't know how to enter a vehicle if you never entered one. Later when you entered it a few times this action disappears and you can enter the vehicle normally.
+### Disable input when inside
+*Random engine shutdowns
+*Cant find start button
+*Don't know how to reload gun
+
+### Disable planes? 
+we might want to disable planes because they cause bigger parts of the map to spawn.
+
+## Weapon Handling
+### Weapon sway
+this can be increased depending on how much time you have spend with a certain gun.
+### Lock-on
+Some weapons are more advanced, it might be fun to disable them or make them malfunction is away.
+
+##Repair of vehicles
+You can only repair if your repair skill is high enough.
+
+##Medical
