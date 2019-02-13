@@ -1,4 +1,4 @@
-[Home](https://github.com/Sparker95/Project_0.Stratis/wiki)
+[**Home**](https://github.com/Sparker95/Project_0.Stratis/wiki)
 * [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/GOAP-AI-Framework)
 * [Diaglog System](https://github.com/Sparker95/Project_0.Stratis/wiki/Dialog-System)
 * [Player Skill System](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system)
