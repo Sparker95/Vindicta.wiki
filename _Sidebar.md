@@ -10,6 +10,6 @@ Home
   * Garage
   * Repair
   * Rearm
-  * Refuel
+  * [Refuel](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System)
   * Logistics
 
