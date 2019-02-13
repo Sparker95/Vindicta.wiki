@@ -14,9 +14,13 @@ Some vehicles are a bit overpowered so we might want to limit the usability in e
 Make it harder to get into military vehicles.
 Add action to vehicles to search for a way in (apc/tanks/heli). You don't know how to enter a vehicle if you never entered one. Later when you entered it a few times this action disappears and you can enter the vehicle normally.
 ## Disable input when inside
-*Random engine shutdowns
-*Cant find start button
-*Don't know how to reload gun
+* Random engine shutdowns
+* Cant find start button
+* Don't know how to reload gun
+* Flip user input (W=S S=W), this might need an external dll to send key strokes to arma
+* Disable gun rotation
+* Disable gun fire
+* Disable some HUD
 
 ## Disable planes? 
 we might want to disable planes because they cause bigger parts of the map to spawn.
