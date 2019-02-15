@@ -1,5 +1,5 @@
 # This page is meant for internal use
-
+For a basic overview see (GOAP)[]
 # How to use the AI framework
 ## Goal and Action Parameters
 Goals and Actions use the same format for parameters.
