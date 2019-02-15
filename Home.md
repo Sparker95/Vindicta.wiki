@@ -1,5 +1,7 @@
 Welcome to the Project_0 wiki!
 
+This wiki is being worked on and is not a really early stage.
+
 Project_0 is a mission for ARMA III. The goal of this project is to make a guerrilla warfare simulator for ARMA III, hugely influenced by a similar mission by Barbolani: Antistasi (http://www.a3antistasi.enjin.com/).
 
 # User info
