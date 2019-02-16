@@ -12,5 +12,8 @@ Fuel stations are nice place to refuel your vehicles in early game. They are how
 # Fuel trucks
 Fuel trucks can be used to transport big amounts of fuel around the map. They also make for a great storage for your camps.
 
+# Electric Vehicles
+WIP: Some electric vehicles that are in game could be charged with a generator
+
 # Tips
 Don't blow up enemy fuel trucks if you think you can capture them.
