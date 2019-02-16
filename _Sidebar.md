@@ -1,4 +1,5 @@
 [**Home**](https://github.com/Sparker95/Project_0.Stratis/wiki)
+User info
 * [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/GOAP-basic)
 * [Diaglog System](https://github.com/Sparker95/Project_0.Stratis/wiki/Dialog-System)
 * [Player Skill System](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system)
@@ -14,6 +15,6 @@
   * [Refuel](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System)
   * Logistics
 
-Internal use
-* GOAP
+Internal use:
+* [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System))
 * [Undercover](https://github.com/Sparker95/Project_0.Stratis/wiki/Undercover)
