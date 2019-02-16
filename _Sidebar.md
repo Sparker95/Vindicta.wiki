@@ -14,3 +14,6 @@
   * [Refuel](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System)
   * Logistics
 
+Internal use
+* GOAP
+* [Undercover](https://github.com/Sparker95/Project_0.Stratis/wiki/Undercover)
