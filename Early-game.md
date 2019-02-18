@@ -1,3 +1,7 @@
+Nothing here yet
+
+
+# Ideas
 Dynamic start
 
 Different starting reasons for the war.
