@@ -1,9 +1,11 @@
 # Work in progress
+
 With this we want to create some sort of progression to keep the game-play interesting. The player needs to learn how to use certain things before he can use it or use it more efficiently.  
 
 * [Vehicle handling](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system#vehicle-handling)
 * Weapon Handling
 * Repair of vehicles
+* Body strength
 * Medical
 * Explosives
 * UAV
@@ -33,6 +35,11 @@ Some weapons are more advanced, it might be fun to disable them or make them mal
 
 # Repair of vehicles
 You can only repair if your repair skill is high enough.
+
+# Body strength
+This is split in two parts:
+* Stamina - this increases your ability to run longer
+* Muscle mass - increases your carry capacity
 
 # Medical
 
