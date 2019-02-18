@@ -29,7 +29,7 @@ we might want to disable planes because they cause bigger parts of the map to sp
 
 # Weapon Handling
 ### Weapon sway
-this can be increased depending on how much time you have spend with a certain gun.
+this can be increased depending on how much time you have spend with a certain gun. Body strength probably also plays a role in this. 
 ## Lock-on
 Some weapons are more advanced, it might be fun to disable them or make them malfunction is away.
 
