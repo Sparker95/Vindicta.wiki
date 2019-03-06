@@ -4,7 +4,7 @@ User info:
 * [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/GOAP-basic)
 * [Diaglog System](https://github.com/Sparker95/Project_0.Stratis/wiki/Dialog-System)
 * [Player Skill System](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system)
-* Locations
+* [Locations](https://github.com/Sparker95/Project_0.Stratis/wiki/Module-Location)
   * Enemy
   * [Camps](https://github.com/Sparker95/Project_0.Stratis/wiki/Camps)
   * [Road blocks](https://github.com/Sparker95/Project_0.Stratis/wiki/Road-blocks)
