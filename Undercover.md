@@ -38,13 +38,13 @@ The purpose of the wanted state is to prevent players from going undercover righ
 
 Global variables attached to each player unit by the Undercover monitor:
 
-**bExposed** 
+**bExposed**  
 False if player is hidden inside a vehicle, true if player is on foot or not completely hidden inside a vehicle.
 
 **bWanted**  
 True if wanted, false if not.
 
-**bSuspicious**
+**bSuspicious:**  
 True if suspicion >= "suspicious value" & suspicion < 1.
 
 **TODO:** Add consequences to being suspicious, such as being searched or arrested.
