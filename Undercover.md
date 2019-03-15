@@ -32,7 +32,7 @@ In wanted state most calculations are skipped, and the player unit's suspicion i
 * Leave a marker that is created when the player unit enters wanted state
 * Remain unseen by enemies for a defined amount of time (~10 min)
 
-The purpose of the wanted state is to prevent players from going undercover right in front enemies because the AI may lose sight of the player for seconds, even when the player is right in front of them. We also want to avoid scenarios in which a player attacks enemy units, then undresses to lose suspicion and walk away undercover. 
+The purpose of the wanted state is to prevent players from going undercover right in front enemies because the AI may lose sight of the player for seconds, even when the player is right in front of them. We also want to avoid scenarios in which a player attacks enemy units, then undresses to walk away undercover.
 
 ### **Global Variables**
 
