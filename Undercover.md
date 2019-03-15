@@ -3,6 +3,7 @@ WIP
 ### **Basic idea of the Undercover script**
 
 What Undercover does **NOT** do: Determine if an enemy sees the player. It rather gets that information from the _SensorGroupTargets_ class.
+
 What Undercover does instead: Determine if the player _appears_ to be a hostile in his current outfit, stance, movement speed, behavior, distance to enemies, etc.
 
 ### **Undercover Monitor**
