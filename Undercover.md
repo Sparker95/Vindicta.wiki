@@ -22,6 +22,16 @@ There are also some actions that increase suspicion temporarily:
 * Holding binoculars while **seen** by an enemy
 * Opening your inventory while **seen** by an enemy
 
+### **In Vehicles**
+
+Suspicion in vehicles works a little differently:
+* Weapons only count when exposed, for example on the back of an offroad truck
+* Since the game automatically hides NVGs and backpacks while inside a car, they don't count towards suspicion
+* If the equipment is suspicious enough, player may be undercover until they get within range of an enemy who spots them
+* If the player is not visible from outside they can't be seen by an enemy
+
+All of this is to prevent enemies from identifying a civilian car as enemy from any distance, even when it shouldn't be possible to see inside the car. (e.g. from 600m away)
+
 ### **Wanted state**
 
 Player unit goes into wanted state:
