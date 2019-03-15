@@ -45,7 +45,6 @@ False if player is hidden inside a vehicle, true if player is on foot or not com
 True if wanted, false if not.
 
 **bSuspicious**
-
 True if suspicion >= "suspicious value" & suspicion < 1.
 
 **TODO:** Add consequences to being suspicious, such as being searched or arrested.
