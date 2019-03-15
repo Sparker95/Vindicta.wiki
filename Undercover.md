@@ -8,9 +8,19 @@ WIP
 
 ### **Undercover Monitor**
 
-The Undercover monitor is supposed to check the player unit's equipment, stance, movement speed, and general "behaviour" for 'suspiciousness'. To do that it calculates a suspicion variable every interval, and sets the attached player unit captive or not captive based on the result:
+The Undercover monitor calculates a final 'suspicion' variable each interval:
 * **Suspicion < 1**: Player unit is captive (civilian to the enemy)
 * **Suspicion >= 1**: Player unit is **_not_** captive (hostile to the enemy)
+
+Some components of suspicion:
+* Equipment suspicion
+* Stance suspicion
+* Movement speed suspicion
+
+There are also some actions that increase suspicion temporarily:
+* Firing a weapon
+* Holding binoculars while **seen** by an enemy
+* Opening your inventory while **seen** by an enemy
 
 ### **Wanted state**
 
