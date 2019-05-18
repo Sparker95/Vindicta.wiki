@@ -1,0 +1,33 @@
+## VS Code
+1. Get VS Code: https://code.visualstudio.com/
+2. Press Ctrl+Shift+X and enable extentions: SQF Language and SQFLint like on the picture
+3. Go to File/Open Workspace and navigate to `vscode.code-workspace` file in the project root
+4. Install SQF extensions:  
+![](https://cdn.discordapp.com/attachments/575990363123220491/576486811396866050/unknown.png)
+
+You can run unit tests, including compiling classes, directly in VSCode (using [SQF-VM](https://github.com/SQFvm/vm)). To do this, press F1, type `tasks`, click `Tasks: run task` and then `Tests: All`.  
+![Annotation 2019-05-18 134401](https://user-images.githubusercontent.com/1453936/57969967-14486700-7973-11e9-95ea-34e546cd1be5.png)
+
+### The VSCode workspace includes:
+* snippets to help with writing OOP_light classes
+* exclusions to help SQF-lint ignore some false positives
+* tasks for a few things, including copying around the sqm file, building the PBO, and running test code
+
+##  Setup project and addons for development
+1. Load all mods here: https://steamcommunity.com/sharedfiles/filedetails/?id=1729568870
+2. Get the mission here: https://github.com/Sparker95/Project_0
+3. Copy `mission.Altis.sqm` from the root directory into the `Project_0.Altis` directory, renaming to `mission.sqm`. You can do this via a build task in VSCode: press Ctrl+Shift+B to bring up build tasks, and run `Copy github SQM over editor sqm (with backup)`
+3. **Disable BattlEye**  
+![Annotation 2019-05-18 132848](https://user-images.githubusercontent.com/1453936/57969853-42797700-7972-11e9-9d9d-d1cb7ce885d4.png)
+4. ### **Disable BattlEye!**
+5. Don't dare to step into SQF territory without Arma Debug Engine armed. Just don't.
+
+## Documentation
+
+You can access the .html documents for all our functions in \Docs\HTML folder. This should be your main source of information about function arguments.
+We use Natural Docs to generate documentation for functions: https://www.naturaldocs.org/
+You can rebuild the documents yourself with \Batch\NaturalDocs.bat . You must install Natural Docs on your PC prior to that and add it to your PATH.
+
+## Logging
+The project uses a custom mod for logging (arma-ostream, installed as part of the requirements above). This separates out logging from different modules into different rpt files.
+Log Expert is a program that can help with viewing the logs: http://www.log-expert.de/
