@@ -22,7 +22,14 @@ You can run unit tests, including compiling classes, directly in VSCode (using [
 4. ### **Disable BattlEye!**
 5. Don't dare to step into SQF territory without Arma Debug Engine armed. Just don't.
 
-## Documentation
+## Building the PBOs
+1. Install node from https://nodejs.org/en/download/ if you don't have it already.
+2. In VSCode press `Ctrl+Shift+B` to open build tasks and select `Build PBOs`.  
+![Annotation 2019-05-18 141105](https://user-images.githubusercontent.com/1453936/57970236-df3e1380-7976-11e9-9572-22681d1b2e89.png)
+3. The PBOs should be built to the _build\pbo folder:  
+![Annotation 2019-05-18 141239](https://user-images.githubusercontent.com/1453936/57970256-0d235800-7977-11e9-9ee0-ef77f273b6f9.png)
+
+## Source Code Documentation
 
 You can access the .html documents for all our functions in \Docs\HTML folder. This should be your main source of information about function arguments.
 We use Natural Docs to generate documentation for functions: https://www.naturaldocs.org/
