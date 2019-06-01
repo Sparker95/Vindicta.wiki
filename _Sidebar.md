@@ -17,5 +17,6 @@ User info:
   * Logistics
 
 Internal use:
+* [Development Setup](https://github.com/Sparker95/Project_0/wiki/Developer-Setup)
 * [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System)
 * [Undercover](https://github.com/Sparker95/Project_0.Stratis/wiki/Undercover)
