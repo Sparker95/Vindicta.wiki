@@ -6,11 +6,11 @@ Project_0 is a mission for ARMA III. The goal of this project is to make a guerr
 
 # User info
 
-[Early game](https://github.com/Sparker95/Project_0.Stratis/wiki/Early-game) 
+* [Early game](https://github.com/Sparker95/Project_0.Stratis/wiki/Early-game) 
 
-[Skill system](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system) 
+* [Skill system](https://github.com/Sparker95/Project_0.Stratis/wiki/Player-skill-system) 
 
-[Controls](https://github.com/Sparker95/Project_0.Stratis/wiki/Controls) 
+* [Controls](https://github.com/Sparker95/Project_0.Stratis/wiki/Controls) 
 
 
 # Developers
