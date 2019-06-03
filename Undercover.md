@@ -1,6 +1,6 @@
 WIP
 
-### **UndercoverMonitor**
+# **UndercoverMonitor**
 
 The UndercoverMonitor changes the player's captive state depending on behaviour, speed, clothing, weapons.
 
