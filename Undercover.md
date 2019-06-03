@@ -24,7 +24,8 @@ Backpack: 0.1
 
 If suspicion is >= 1.0, player is not captive. If it's below 1.0, player is captive/civilian.
 
-
+## In vehicles
+https://docs.google.com/spreadsheets/d/18DhanyCv4QOeH84P2KdculYSU8mpX-uCiZkyNVgZP3w/edit#gid=0
 
 
 
