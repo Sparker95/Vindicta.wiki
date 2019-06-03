@@ -1,12 +1,14 @@
 WIP
 
-### **What Undercover Does**
+### **UndercoverMonitor**
 
 The UndercoverMonitor changes the player's captive state depending on behaviour, speed, clothing, weapons.
 
 If *captive* is *true*: Player is a civilian
 
 If *captive* is *false*: Player returns to his original side (e.g. BLUFOR)
+
+## METHOD: "handleMessage"
 
 On each process interval the UndercoverMonitor calculates a *suspicion* variable. Example:
 
