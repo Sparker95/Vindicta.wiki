@@ -13,8 +13,11 @@ If *captive* is *false*: Player returns to his original side (e.g. BLUFOR)
 On each process interval the UndercoverMonitor calculates a *suspicion* variable. Example:
 
 Uniform: 0.5
+
 NVGs: 0.3
+
 Backpack: 0.1
+
 **Suspicion sum: 0.9**
 ***
 
