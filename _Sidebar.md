@@ -18,5 +18,6 @@ User info:
 
 Internal use:
 * [Development Setup](https://github.com/Sparker95/Project_0/wiki/Developer-Setup)
-* [GOAP](https://github.com/Sparker95/Project_0.Stratis/wiki/Fuel-System)
+* [GOAP](https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
 * [Undercover](https://github.com/Sparker95/Project_0.Stratis/wiki/Undercover)
+* [Commander] (https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
