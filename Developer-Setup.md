@@ -2,7 +2,8 @@
 1. Get VS Code: https://code.visualstudio.com/
 2. Install extensions (using the Extensions tab on the left) SQF Language and SQFLint:  
 ![image](https://user-images.githubusercontent.com/1453936/58346318-84169000-7e52-11e9-90b2-f16a1c76a0a8.png)
-3. Go to File/Open Workspace and navigate to `vscode.code-workspace` file in the project root
+3. Install the OOP-Light extension from here: <https://github.com/Sparker95/vscode-sqf-oop-light/releases> . Download the .vsix file, go to VS Code, press F1, type `vsix` and push `Extensions: Install from VSIX`. Make sure you open the Outline view: View->Open View...->Outline.
+4. Go to File/Open Workspace and navigate to `vscode.code-workspace` file in the project root
 
 You can run unit tests, including compiling classes, directly in VSCode (using [SQF-VM](https://github.com/SQFvm/vm)). To do this, press F1, type `tasks`, click `Tasks: run task` and then `Tests: All`. You can also run tasks by using Terminal menu -> Run Task.  
 ![Annotation 2019-05-18 134401](https://user-images.githubusercontent.com/1453936/57969967-14486700-7973-11e9-95ea-34e546cd1be5.png)
