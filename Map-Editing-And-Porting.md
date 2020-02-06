@@ -75,6 +75,7 @@ This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 ### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
 ### Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
 ### Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
+### You can place some objects like H-Barriers or fences, but you should NOT place hundreds of fences or walls. Try to choose locations that already have some natural/pre-placed objects around them, and only require minimal additional defences.
 
 ## 8 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
