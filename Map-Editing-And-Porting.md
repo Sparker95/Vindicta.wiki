@@ -1,69 +1,74 @@
 # How To Port Or Modify Maps For Vindicta
 
-## Setup
+## 1 Setup
 1. Create a new branch from _development_
 2. Rename or duplicate – then rename – the default _Vindicta.Altis_ folder
-3. Copy one of the mission.sqm files into the new folder
-4. You will probably want to delete most static objects, but keep existing units, because they are used to set up available multiplayer slots
+3. Copy _mission.Template.sqm_ into the folder and rename it to _mission.sqm_
+4. Load the mission in the editor. If you can NOT load it, or if it loads the wrong terrain, you have made a mistake!
 
-### Example For Modifying The Existing Livonia Map
-1. Rename Vindicta.Altis to _Vindicta.Enoch_
-2. Take the _mission.Enoch.sqm_ from the project root folder and drop it into _Vindicta.Enoch_
-3. Rename _mission.Enoch.sqm_ to _mission.sqm_
+## 2 Setting Up Location Sectors Modules
+Location sectors are locations, like: Cities, outposts, bases, airfields, and roadblocks. You should create some of all of those to make a good Vindicta map. Roadblocks are procedurally created or player-created, they are not placed in the editor. 
+The outline of a location sector is the area in which a player's Undercover UI will show the message "Military Area".
 
-**NOTE:** Arma needs the correct ".mapname" extension on the folder, or it will load on the wrong map, so .Altis for Altis, .Enoch for Livonia, etc
+Look at existing maps, like Altis, to see how location sectors are set up. 
 
-## Setting Up Locations
-Look at existing maps, like Altis, to see how location sectors are set up. Location sectors are part of the Vindicta addon, so you need to have it loaded to be able to place and edit them in the editor.
+**NOTE:** Location sectors are part of the Vindicta addon, so you need to have it loaded to be able to place and edit them in the editor.
 
 ![](https://i.imgur.com/g33OSgd.jpg)
 _What the location sector edit window looks like for a city._
 
 Ignore all settings except for:
-* **Name:** Applies to all except type city, which has no display name
+* **Name:** Name that will be displayed on the map GUI. Cities do not display a name as it is already drawn on the map by default, but you should still add it for debugging purposes.
 * **Type:** City, Airport, Outpost, Base
 
-Roadblocks are generated automatically and are not placed in the editor. 
+Roadblocks should not be used in location sector modules.
 
-## Allowed Areas
+## 3 Allowed Areas
 Allowed areas are invisible markers that create an area that allows players to pass close to an outpost without being overt. They essentially "subtract" from the location sector's area when there is no other solution.
 
 ![](https://i.imgur.com/Zi3Xjps.jpg)
 
 To work, the center of an allowed area **(**1: **circled in blue)** needs to be inside the location sector's area (**2: **outlined in red). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
-## Placing Spawn Points
+Use them whenever the default shapes of a location sector do not allow you to create an "incognito" area for players to pass through. For example, if a road should reasonably be "public" and not part of a military base or outpost.
+
+## 4 Placing Spawn Points
 We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red below) to mark spawn points for ammo boxes, and the **HEMTT Transport** (_B_Truck_01_transport_F_) to mark spawn points for vehicles. 
 
 ![](https://i.imgur.com/G7qTu3N.jpg)
+_Huron Cargo Containers and HEMTT Transports do not appear in-game like this. They are automatically replaced by faction templates._
 
-# Adding Police Stations
+## 5 Adding Police Stations
 ### TODO
+Some maps have buildings that do not already have spawn points for ammo boxes. These are required for police stations. You can not place Huron Cargo Containers here, because police stations are generated automatically in buildings defined in templates.
 
-Code for cylindrical coordinates:
+This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 
-`// Code to get the coordinates in cylindrical form
+`// Code to get the coordinates in cylindrical form`
 
-_b = gBuilding;
+`_b = gBuilding;`
 
-_o = cursorObject;
+`_o = cursorObject;`
 
-_bPos = getPosATL _b;
+`_bPos = getPosATL _b;`
 
-_oPos = getPosATL _o;
+`_oPos = getPosATL _o;`
 
-_dirRel = (_bPos getDir _oPos) - (direction _b);
+`_dirRel = (_bPos getDir _oPos) - (direction _b);`
 
-_zRel = _oPos#2 - _bPos#2;
+`_zRel = _oPos#2 - _bPos#2;`
 
-_distRel = _bPos distance2D _oPos;
+`_distRel = _bPos distance2D _oPos;`
 
-[_distRel, _dirRel, _zRel]
-`
+`[_distRel, _dirRel, _zRel]`
 
+# Important Notes
+### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
+### Do not block roads if you place objects like H-Barriers, walls or cargo posts.
+### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
+### Place at least two Huron Cargo Containers per outposts, preferrably more.
 
 # Additional Notes
-* The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
-*
+* The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
 
 
