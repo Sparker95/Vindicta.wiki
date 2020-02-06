@@ -23,7 +23,12 @@ Ignore all settings except for:
 
 Roadblocks should not be used in location sector modules.
 
-## 3 Allowed Areas
+## 3 Player Spawn Point
+The template mission.sqm has one invisible spawn point. Locate it in the editor in the entity list on the left. This spawn point should be placed somewhere far away. It is used for our custom respawn screen. 
+
+**NOTE:** You can temporarily make the spawn point marker visible by double clicking it in the entity list to turn up the alpha value.
+
+## 4 Allowed Areas
 Allowed areas are invisible markers that create an area that allows players to pass close to an outpost without being overt. They essentially "subtract" from the location sector's area when there is no other solution.
 
 ![](https://i.imgur.com/Zi3Xjps.jpg)
@@ -32,13 +37,13 @@ To work, the center of an allowed area **(**1: **circled in blue)** needs to be 
 
 Use them whenever the default shapes of a location sector do not allow you to create an "incognito" area for players to pass through. For example, if a road should reasonably be "public" and not part of a military base or outpost.
 
-## 4 Placing Spawn Points
+## 5 Placing Spawn Points For Ammo Boxes and Vehicles
 We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red below) to mark spawn points for ammo boxes, and the **HEMTT Transport** (_B_Truck_01_transport_F_) to mark spawn points for vehicles. 
 
 ![](https://i.imgur.com/G7qTu3N.jpg)
 _Huron Cargo Containers and HEMTT Transports do not appear in-game like this. They are automatically replaced by faction templates._
 
-## 5 Adding Police Stations
+## 6 Adding Police Stations
 ### TODO
 Some maps have buildings that do not already have spawn points for ammo boxes. These are required for police stations. You can not place Huron Cargo Containers here, because police stations are generated automatically in buildings defined in templates.
 
@@ -62,14 +67,14 @@ This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 
 `[_distRel, _dirRel, _zRel]`
 
-# Important Notes
+# 7 Important Notes
 ### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
 ### Do not block roads if you place objects like H-Barriers, walls or cargo posts.
 ### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
 ### Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
 ### Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
 
-# Additional Notes
+# 8 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
 
 
