@@ -24,6 +24,8 @@ Ignore all settings except for:
 * **Name:** Applies to all except type city, which has no display name
 * **Type:** City, Airport, Outpost, Base
 
+Roadblocks are generated automatically and are not placed in the editor. 
+
 # Additional Notes
 * The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
 *
