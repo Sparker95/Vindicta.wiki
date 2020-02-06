@@ -16,7 +16,16 @@
 ## Setting Up Locations
 Look at existing maps, like Altis, to see how location sectors are set up. Location sectors are part of the Vindicta addon, so you need to have it loaded to be able to place and edit them in the editor.
 
-1. 
+![](https://i.imgur.com/g33OSgd.jpg)
+_What the location sector edit window looks like for a city._
 
+### Location Sector Explanation
+Ignore all settings except for:
+* **Name:** Applies to all except type city, which has no display name
+* **Type:** City, Airport, Outpost, Base
+
+# Additional Notes
+* The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
+*
 
 
