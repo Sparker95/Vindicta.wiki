@@ -67,14 +67,14 @@ This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 
 `[_distRel, _dirRel, _zRel]`
 
-# 7 Important Notes
+## 7 Important Notes
 ### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
 ### Do not block roads if you place objects like H-Barriers, walls or cargo posts.
 ### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
 ### Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
 ### Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
 
-# 8 Additional Notes
+## 8 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
 
 
