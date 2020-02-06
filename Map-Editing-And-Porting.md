@@ -26,7 +26,7 @@ Roadblocks should not be used in location sector modules.
 ## 3 Player Spawn Point
 The template mission.sqm has one invisible spawn point. Locate it in the editor in the entity list on the left. This spawn point should be placed somewhere far away. It is used for our custom respawn screen. 
 
-**NOTE:** You can temporarily make the spawn point marker visible by double clicking it in the entity list to turn up the alpha value.
+**NOTE:** You can temporarily make the spawn point marker visible by double clicking it in the entity list to turn up the alpha value. You should set the alpha back to 0 after you're done, so that it does not show in the final mission.
 
 ## 4 Allowed Areas
 Allowed areas are invisible markers that create an area that allows players to pass close to an outpost without being overt. They essentially "subtract" from the location sector's area when there is no other solution.
@@ -36,6 +36,8 @@ Allowed areas are invisible markers that create an area that allows players to p
 To work, the center of an allowed area **(**1: **circled in blue)** needs to be inside the location sector's area (**2: **outlined in red). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
 Use them whenever the default shapes of a location sector do not allow you to create an "incognito" area for players to pass through. For example, if a road should reasonably be "public" and not part of a military base or outpost.
+
+**NOTE:** You should set the alpha value of the marker to 0 after you're done, so that it does not show in the final mission.
 
 ## 5 Placing Spawn Points For Ammo Boxes and Vehicles
 We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red below) to mark spawn points for ammo boxes, and the **HEMTT Transport** (_B_Truck_01_transport_F_) to mark spawn points for vehicles. 
