@@ -1,4 +1,4 @@
-# How To Port Or Modify Other Maps For Vindicta
+# How To Port Or Modify Maps For Vindicta
 
 ## Setup
 1. Create a new branch from _development_
