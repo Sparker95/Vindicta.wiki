@@ -19,12 +19,18 @@ Look at existing maps, like Altis, to see how location sectors are set up. Locat
 ![](https://i.imgur.com/g33OSgd.jpg)
 _What the location sector edit window looks like for a city._
 
-### Location Sector Explanation
 Ignore all settings except for:
 * **Name:** Applies to all except type city, which has no display name
 * **Type:** City, Airport, Outpost, Base
 
 Roadblocks are generated automatically and are not placed in the editor. 
+
+## Allowed Areas
+Allowed areas are invisible markers that create an area that allows players to pass close to an outpost without being overt. They essentially "subtract" from the location sector's area when there is no other solution.
+
+![](https://i.imgur.com/Zi3Xjps.jpg)
+
+To work, the center of an allowed area **(**1: **circled in blue)** needs to be inside the location sector's area (**2: **outlined in red). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
 # Additional Notes
 * The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
