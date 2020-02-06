@@ -37,6 +37,20 @@ We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red 
 
 ![](https://i.imgur.com/G7qTu3N.jpg)
 
+# Adding Police Stations
+### TODO
+
+Code for cylindrical coordinates:
+`// Code to get the coordinates in cylindrical form
+_b = gBuilding;
+_o = cursorObject;
+_bPos = getPosATL _b;
+_oPos = getPosATL _o;
+_dirRel = (_bPos getDir _oPos) - (direction _b);
+_zRel = _oPos#2 - _bPos#2;
+_distRel = _bPos distance2D _oPos;
+[_distRel, _dirRel, _zRel]`
+
 # Additional Notes
 * The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
 *
