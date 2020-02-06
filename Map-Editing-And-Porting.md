@@ -32,6 +32,11 @@ Allowed areas are invisible markers that create an area that allows players to p
 
 To work, the center of an allowed area **(**1: **circled in blue)** needs to be inside the location sector's area (**2: **outlined in red). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
+## Placing Spawn Points
+We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red below) to mark spawn points for ammo boxes, and the **HEMTT Transport** (_B_Truck_01_transport_F_) to mark spawn points for vehicles. 
+
+![](https://i.imgur.com/G7qTu3N.jpg)
+
 # Additional Notes
 * The Altis map's allowedareas are all names Syrta Checkpoint. Ignore that. The name field is not used.
 *
