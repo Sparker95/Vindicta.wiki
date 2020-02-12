@@ -10,3 +10,4 @@
 * Build UI: Some objects cost has changed for fairer refunds
 * Build UI: New category "Shooting Range"
 * Build UI: New defense objects
+* NOTE: Build UI: Old medical tents will no longer work, you have to build new tents
