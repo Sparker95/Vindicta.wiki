@@ -7,3 +7,6 @@
 * Build UI: Medical tents are indestructible
 * Build UI: Medical tents are now all open while normal tents are closed
 * Build UI: New and updated control hints
+* Build UI: Some objects cost has changed for fairer refunds
+* Build UI: New category "Shooting Range"
+* Build UI: New defense objects
