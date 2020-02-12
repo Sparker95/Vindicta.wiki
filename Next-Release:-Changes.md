@@ -5,4 +5,5 @@
 * Build UI: Control hints updated
 * Build UI: Medical tents also act as ACE3 medical facilities
 * Build UI: Medical tents are indestructible
+* Build UI: Medical tents are now all open while normal tents are closed
 * Build UI: New and updated control hints
