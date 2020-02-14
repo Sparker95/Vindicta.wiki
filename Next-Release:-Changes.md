@@ -1,6 +1,6 @@
 11 February 2020:
 
-**Not yet merged:**
+**Merged:**
 * Build UI: Objects can be demolished and refunded for part of the construction resources spent on them
 * Build UI: Control hints updated
 * Build UI: Medical tents also act as ACE3 medical facilities
@@ -11,3 +11,6 @@
 * Build UI: New category "Shooting Range"
 * Build UI: New defense objects
 * NOTE: Build UI: Old medical tents will no longer work, you have to build new tents
+
+**Not yet merged:**
+* BuildUI: Can now demolish (select) crates if they are empty
