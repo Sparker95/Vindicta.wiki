@@ -56,9 +56,12 @@ When you want to a question you need both a TYPE_QUESTION and also TYPE_OPTION. 
 This type needs to be used together with TYPE_QUESTION. It is used to create options(possible answers) for your question.
 
 	[TYPE_OPTION, _text, _jump ,{script}, _args];
-	* _text[String,Array]: the text that will be displayed. This can be a simple string or a array of strings.
-				When a array is given the framework will chose one randomly
+	* _text[String]: the text that will be displayed as option
 	* _jump[String]: This is the converation_id (node_id) that is called if this option is selected
+	* _spoken_text [String, Array]: This is the text that will be spoken when the option is selected.
+					This allows you to name the option simple but have a bit more
+					information in the spoken text can be a simple string or a array of strings.
+					When a array is given the framework will chose one randomly
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
