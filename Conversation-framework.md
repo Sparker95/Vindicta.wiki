@@ -1,29 +1,48 @@
+# Using custom dialogues
+There are three steps that need to be taken to make an conversation.
+
+## Add dialogue to the framework
+We need to give the framework the dialogue we want to use, this can be done with as followed:
+
+	[_dialogue_id,_dialogue_array] call pr0_fnc_dialogue_registerDataSet;
+
+	* _dialogue_id: must be an unequal string
+	* _dialogue_array: an array of all nodes in the dialogue (explained later).
+
+## Add dialogues to an unit (or object)
+To let the framework know what dialogue can be used for a specific unit we need to call the following:
+
+	[_unit,_dialogue_id_array] call pr0_fnc_dialogue_setDataSets;
+
+	* _unit [Object]: the unit or object
+	* _dialogue_id_array [Array, String]: an array of dialogue_ids or a dialogue_id that the unit can use.
 
 ## Starting a conversation
-Too start a conversation you need to call the following script
+To start a conversation between two units you use:
 
-	[_unit_1, _unit_2, "converation_id", {script}, _args] call pr0_fnc_dialogue_createConversation;
+	[_unit_1, _unit_2, "_node_id", {script}, _args] call pr0_fnc_dialogue_create;
 	
 	* _unit_1 [Object]: unit who is talking to _unit_2.
 	* _unit_2 [Object]: unit who is talking to _unit_1. (can't be the player, player is always _unit_1)
-	* _converation_id [String]: The ID of the conversation you want to play
+	* _node_id[String]: The ID of the conversation you want to play
 	* _script[Script](optional): Script you like to execute after the conversation is over (or aborted)
 	* _args[Any](optional): Arguments you like to pass to all scripts that are run inside the conversation
- 
-## Creating conversation
-All the conversations are stored in a massive array. When the createConversation script is called the framework will search in this array for the converation_id that was given. This array contains sub arrays, lets call them NODES that look as followed:
 
-	["converation_id",{
+Before we can start a dialogue we need to tell the framework what dialogue we want to use. This is done in two steps:
+
+# Creating custom dialogues
+All dialogue is stored in an array which we call the dialogue_array and has an equal **dialogue_id**. Inside this dialogue_array are one ore more nodes. a node has a **node_id** and a array of sentences. The array of sentences is placed in an script, to allow for customization on run-time. A node can look like the following:
+
+	["node_id",{
 		[
 			[TYPE_SENTENCE, "Hello, player", 2],
-			[TYPE_SENTENCE, "Hello, ai", 1],
-			[TYPE_JUMP_TO, "next_converation_id"]
+			[TYPE_SENTENCE, "Hello, AI", 1],
+			[TYPE_JUMP_TO, "next_node_id"]
 		]
-	}],
-
-As you can see its basically the following ["converation_id",_script]. The script is called by the framework when the conversation_id correspond with that of what is being called for with pr0_fnc_dialogue_createConversation. One important thing is that the script returns a array, lets call this array the converstation_array. The conversation_array needs to contain atleast a sentence or a question. There are some other types that i will try too explain now.
+	}]
 
 ## Types
+every array inside the node needs to start with a type.
 
 ### TYPE_SENTENCE
 Use this when you want to create a sentence.
@@ -34,16 +53,17 @@ Use this when you want to create a sentence.
 	* _int_speaker[Int]: 1 or 2 depending on who you want to speak
 	* _script[Script](optional): Script that needs to be called when the sentence is shown
 	* _args[Any](optional): Arguments you like to pass too the _script 
-### TYPE_HINT 
+
+### TYPE_SENTENCE_SILENCE
 Use this when you want to create a silence sentence (usefull for hints). It only shows up for the player who has the conversation, so other players wont see this.
 
-	[TYPE_HINT, _text, {script}, _args];
+	[TYPE_SENTENCE_SILENCE, _text, {script}, _args];
 	* _text[String,Array]: the text that will be displayed. This can be a simple string or a array of strings.
 				When a array is given the framework will chose one randomly
 	* _script[Script](optional): Script that needs to be called when the sentence is shown
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
-### TYPE_QUESTION
+### TYPE_QUESTION and TYPE_QUESTION_SILENCE
 When you want to a question you need both a TYPE_QUESTION and also TYPE_OPTION. TYPE_QUESTION is used for the question it self and is used like this:
 
 	[TYPE_QUESTION, _text, {script}, _args];
@@ -52,7 +72,7 @@ When you want to a question you need both a TYPE_QUESTION and also TYPE_OPTION. 
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
-### TYPE_OPTION
+### TYPE_OPTION and TYPE_OPTION_SILENCE
 This type needs to be used together with TYPE_QUESTION. It is used to create options(possible answers) for your question.
 
 	[TYPE_OPTION, _text, _jump ,{script}, _args];
@@ -90,16 +110,19 @@ And are used as followed:
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
 ## Ending a conversation
-There is only one way to stop a conversation and this is done by jumping to node #end
+To end a conversation you use _node_id = "#end". Example:
 
-	[TYPE_JUMP_TO, "#end"];
+	[TYPE_JUMP_TO, "#end"]
 
-Well i was not really honest 3 more ways:
-* Units get to far apart
-* One unit dies
-* You failed to answer a question in time
+and
 
-# Example
+	[TYPE_OPTION, "I'm done talking to you", "#end"]
+
+# Combining dialogues
+
+ 
+
+# Examples
 
 ## Example simple
 Simple conversations without the use of optional scripts
