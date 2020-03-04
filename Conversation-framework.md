@@ -75,7 +75,7 @@ When you want to a question you need both a TYPE_QUESTION and also TYPE_OPTION. 
 ### TYPE_OPTION and TYPE_OPTION_SILENCE
 This type needs to be used together with TYPE_QUESTION. It is used to create options(possible answers) for your question.
 
-	[TYPE_OPTION, _text, _jump ,{script}, _args];
+	[TYPE_OPTION, _text, _jump, _spoken_text,{script}, _args];
 	* _text[String]: the text that will be displayed as option
 	* _jump[String]: This is the converation_id (node_id) that is called if this option is selected
 	* _spoken_text [String, Array]: This is the text that will be spoken when the option is selected.
