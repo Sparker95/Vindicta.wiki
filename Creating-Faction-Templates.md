@@ -22,10 +22,22 @@ You should ignore the first unit, _T_INF_DEFAULT_, and start editing at _T_INF_S
 
 
 ## Editing a Classname
+
 `_inf set [T_INF_TL, ["CLASSNAME IN QUOTES"]];`
 
 Example: 
+
 `_inf set [T_INF_TL, ["B_Soldier_TL_F"]];`
+
+
+## Changing Display Names For The Map UI
+You can rename classes for the Map UI, in case you have added a vehicle that does not match its description. Let's take a look at the names in **NATO.sqf**. Here is the line for the IFV:
+
+`//(T_NAMES select T_VEH) set [T_VEH_IFV, "IFV"];`
+
+Uncomment the line and rename it. I'm going to rename it "Offroad":
+
+`(T_NAMES select T_VEH) set [T_VEH_IFV, "Offroad"];`
 
 
 
