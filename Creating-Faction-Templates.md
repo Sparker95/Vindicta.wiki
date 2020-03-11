@@ -39,5 +39,6 @@ Uncomment the line and rename it. I'm going to rename it "Offroad":
 
 `(T_NAMES select T_VEH) set [T_VEH_IFV, "Offroad"];`
 
-
+## Important Notes
+* Do not comment out lines for classnames completely. This is only going to cause errors if the unit is used at some point in the future. The template should inherit the default template, so if a classname is not overriden by your template, you can instead see which unit is spawning in as a vanilla unit, and remove it if necessary.
 
