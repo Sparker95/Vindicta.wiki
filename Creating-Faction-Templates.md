@@ -7,12 +7,17 @@ Navigate to **Templates/Factions** and make a copy of **NATO.sqf**. Make sure to
 
 ## Editing Units
 Let's take a look at the first part of the file: infantry classnames.
+
 `_inf = [];`
+
 `_inf resize T_INF_SIZE;`
+
 `_inf set [T_INF_DEFAULT,  ["B_Soldier_F"]]; // = 0 Default if nothing found`
 
 `_inf set [T_INF_SL, ["B_Soldier_SL_F"]]; // = 1`
+
 `_inf set [T_INF_TL, ["B_Soldier_TL_F"]]; // = 2`
+
 You should ignore the first unit, _T_INF_DEFAULT_, and start editing at _T_INF_SL_.
 
 
