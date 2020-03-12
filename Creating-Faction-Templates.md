@@ -29,6 +29,17 @@ Example:
 
 `_inf set [T_INF_TL, ["B_Soldier_TL_F"]];`
 
+## Inheritance
+Default templates inherit vehicle classes from the default template:
+
+`_veh = +(tDefault select T_VEH);`
+
+You can change this by changing this line to:
+
+`_veh = [];`
+
+**NOTE:** This will result in errors if required units are not set (i.e. commented out). 
+
 
 ## Changing Display Names For The Map UI
 You can rename classes for the Map UI, in case you have added a vehicle that does not match its description. Let's take a look at the names in **NATO.sqf**. Here is the line for the IFV:
@@ -40,9 +51,8 @@ Uncomment the line and rename it. I'm going to rename it "Offroad":
 `(T_NAMES select T_VEH) set [T_VEH_IFV, "Offroad"];`
 
 ## Important Notes
-* Do not comment out or remove lines for classnames completely. This is only going to cause errors if the unit is used at some point in the future. The template should inherit the default template, so if a classname is not overriden by your template, you can instead see which unit is spawning in as a vanilla unit, and change it.
-* Do not use an empty classname (like so: []) or an empty string for a classname (like so: ""). This will cause an error.
-* For clarity, try to keep line numbers the same. This makes it easier to compare to the default NATO template to spot errors.
+* For clarity, do not delete any lines. Instead comment out unused classes.
 * Keep in mind that there is an enemy progression from MRAPs to IFVs/APCs to tanks. If your template is not going to have tanks try to replace those with something equivalent.
+* Do not use an empty classname (like so: []) or an empty string for a classname (like so: ""). This will cause an error.
 
 
