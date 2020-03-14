@@ -12,6 +12,7 @@ There are four steps that need to be taken to make an conversation.
 All conversations are placed in a array as followed:
 
 	_dialogue_array = [
+		DEFAULT_EVENT,
 		NODE_1,
 		NODE_2,
 		....
@@ -101,26 +102,20 @@ When you want to a question you need both a TYPE_QUESTION and also TYPE_OPTION. 
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
-### TYPE_OPTION and TYPE_OPTION_SILENCE
-This type needs to be used together with TYPE_QUESTION. It is used to create options(possible answers) for your question.
+### TYPE_ANSWER, TYPE_ANSWER_SILENCE, TYPE_ANSWER_AI and TYPE_JUMP_TO
+With this types you can move to new nodes. TYPE_ANSWER_XXX needs to be used in combination with TYPE_QUESTION.
+TYPE_ANSWER_AI is used when a question is asked to a npc. 
+TYPE_JUMP_TO is used when the node doesnt contain a question.
 
-	[TYPE_OPTION, _text, _jump, _spoken_text,{script}, _args];
-	* _text[String]: the text that will be displayed as option
+	[TYPE_XXX, _jump,{script}, _args];
 	* _jump[String]: This is the converation_id (node_id) that is called if this option is selected
-	* _spoken_text [String, Array]: This is the text that will be spoken when the option is selected.
-					This allows you to name the option simple but have a bit more
-					information in the spoken text can be a simple string or a array of strings.
-					When a array is given the framework will chose one randomly
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
-### TYPE_JUMP_TO
-This is used at the end of a conversation_array to jump to the next node using a converation_id.
+jumping to node "#end" causes the conversation to end
 
-	[TYPE_JUMP_TO, _jump ,{script}, _args];
-	* _jump[String]: This is the converation_id (node_id) where the framework will jump to next
-	* _script[Script](optional): Script that needs to be called when the question is asked
-	* _args[Any](optional): Arguments you like to pass too the _script 
+# Events
+Events can be placed in both dialogue and node arrays. When you place it in the dialogue array it will behave as default. When you place it in a node it will overwrite the default.
 
 ### TYPE_EVENT_XXX
 There are a few events that can happen that causes the conversation to end. The event types are used when you want something to happen in such a case. The following events are available:
@@ -137,135 +132,30 @@ And are used as followed:
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
-## Ending a conversation
-To end a conversation you use _node_id = "#end". Example:
-
-	[TYPE_JUMP_TO, "#end"]
-
-and
-
-	[TYPE_OPTION, "I'm done talking to you", "#end"]
-
 # Combining dialogues
+To make even more fancy dialogue you can register multiple dialogues to a unit.
 
- 
-
-# Examples
-
-## Example simple
-Simple conversations without the use of optional scripts
-
-	["math_intro",{
-		[
-			[TYPE_SENTENCE, "Hello, player", 2],
-			[TYPE_SENTENCE, "Hello, ai", 1],
-			[TYPE_JUMP_TO, "math_question"]
-		]
-	}],
-	["math_question",{
-		[
-			[TYPE_QUESTION, "What is 1+1?"],
-			[TYPE_OPTION, "2", "math_good"],
-			[TYPE_OPTION, "4", "math_bad"],
-			[TYPE_EVENT_WALKED_AWAY, "math_WALKED_AWAY"],
-			[TYPE_EVENT_OUT_OF_TIME, "math_OUT_OF_TIME"]
-		];
-	}],
-	["math_WALKED_AWAY",{
-		[
-			[TYPE_SENTENCE, "Yes walk away!", 2],
-			[TYPE_JUMP_TO, "#end"]
-		];
-	}],
-	["math_OUT_OF_TIME",{
-		[
-			[TYPE_SENTENCE, "To slow", 2],
-			[TYPE_JUMP_TO, "#end"]
-		];
-	}],
-	["math_good",{
-		[
-			[TYPE_SENTENCE, ["You got it!","Not bad"], 2],
-			[TYPE_JUMP_TO, "#end"]
-		];
-	}],
-	["math_bad",{
-		[
-			[TYPE_SENTENCE, "No stupid try again!", 2],
-			[TYPE_JUMP_TO, "math_question"]
-		];
-	}],
-
-## Example with some scripts
-Using pushback you can create random outcomes
-
-	["civilian_talk_hello",{
-		params["_player","_civilian"];
-		private _return = [
-			[TYPE_SENTENCE, [
-				"Hey, can I talk to you for a moment?",
-				"Hi! Can I talk to you?",
-				"Hey, do you have a second?",
-				"Hey! Got a minute?",
-				"Hey, I'd like to talk to you."
-			], 1]
-		];
-		if (random 1000 < 5) exitWith {
-			_return pushBack [TYPE_SENTENCE, [
-				"I am nothing but a simulation on some computer.",
-				"This all is not real! This is a simulation! What shall we do now?",
-				"How can you prove that this world is real? It's all a simulation!",
-				"Me and you and this world, we are just a bunch of 1s and 0s!",
-				"Help! I don't remember what happened to me 3 minutes ago. I just appeared out of nowhere!!",
-				"What has happened? All my furniture is gone and I must sleep on the floor now.",
-				"I think therefore I am.",
-				"To be is to be perceived.",
-				"The only thing I know is that I know nothing",
-				"Nothing is enough for the man to whom enough is too little."
-			],2,{__BOOST_SUSP}];
-		};
-		_return pushBack [TYPE_JUMP_TO, "civilian_talk_main_question"];
-
-		_return;
+	["NODE_ID",TYPE,{
+		ACTION_1,
+		ACTION_2,
+		...
 	}]
 
-## Example with scripts 2
-This shows how to use TYPE_EVENT_END and how to call scripts per sentences (see first sentence)
+There are 3 types:
 
-	["civilian_untying_complete",{
-		params["_caller","_target"];
-		[
-			[TYPE_EVENT_END, "#end", {
-				[_this, {
-					params ["_caller","_target"];
+## TYPE_CREATE
+This is the default and doesnt need to be used. When no type is given like the following TYPE_CREATE is used.
 
-					// Make sure the civilian is allowed to move again
-					_target enableAI "MOVE";
-					_target enableAI "AUTOTARGET";
-					_target enableAI "ANIM";
-					_target setBehaviour "SAFE";
-
-					// Run far away!
-					_target call pr0_fnc_CivieRunAway;
-
-					// Increase area activity
-					CALLSM("AICommander", "addActivity", [ENEMY_SIDE ARG getPos _caller ARG (10+random(20))]);
-				}] remoteExec ["call", _target];
-			}],
-			[TYPE_SENTENCE, "There you go, tell your friends of what transpired here today!", 1,{
-				params["_caller","_target"];
-				// On server
-				[_target, {
-					// Untie them
-					_this playMoveNow "Acts_ExecutionVictim_Unbow";
-					// Make sure they don't get arrested again
-					_this setVariable [UNDERCOVER_TARGET, false, false];
-				}] remoteExec ["call", _target];
-			}],
-			[TYPE_SENTENCE, "Thank you! One of those thugs dropped this, perhaps it is of interest to you.", 2],
-			[TYPE_SENTENCE_SILENCE, "(You take the papers handed to you)", 1],
-			[TYPE_SENTENCE, "Thank you, you should get out of here now, more will be coming.", 1],
-			[TYPE_SENTENCE, "I will, and you should go carefully aswell, they will be looking for you now!", 2],
-			[TYPE_JUMP_TO, "#end",{systemChat "The enemy has taken note of the increased activity in this area!"}]
-		];
+	["NODE_ID",{
+		ACTION_1,
+		ACTION_2,
+		...
 	}]
+
+## TYPE_OVERWRITE
+This type will overwrite nodes with the same node_id
+
+## TYPE_INHERIT
+This type will use the existing node and add or replace actions
+
+TYPE_ANSWER_AI, TYPE_JUMP_TO, TYPE_ON_WALKED_AWAY, TYPE_ON_OUT_OF_TIME, TYPE_ON_DEATH, TYPE_ON_UNEXPECTED_END
