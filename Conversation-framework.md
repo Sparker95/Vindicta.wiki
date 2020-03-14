@@ -1,13 +1,30 @@
-# Using custom dialogues
-There are three steps that need to be taken to make an conversation.
+# Say simple sentence
+	[_unit_1, "_sentence", _loudness] call pr0_fnc_dialogue_createSimple;
 
-## Add dialogue to the framework
-We need to give the framework the dialogue we want to use, this can be done with as followed:
+	* _unit_1 [Object]: unit who is talking	
+	* _sentence [String]: text to be spoken by unit
+	* _loudness [Float](optional): hearing distance multiplier default 1	
+
+# Creating coversation between two units
+There are four steps that need to be taken to make an conversation.
+
+## Creating and registering a dialogue array
+All conversations are placed in a array as followed:
+
+	_dialogue_array = [
+		NODE_1,
+		NODE_2,
+		....
+	];
+
+To register the dialogue so it can be used by the frame work we use:
 
 	[_dialogue_id,_dialogue_array] call pr0_fnc_dialogue_registerDataSet;
 
 	* _dialogue_id: must be an unequal string
 	* _dialogue_array: an array of all nodes in the dialogue (explained later).
+
+with the new dialogue register we can now add it to a unit. We need to use the same _dialogue_id as you register above
 
 ## Add dialogues to an unit (or object)
 To let the framework know what dialogue can be used for a specific unit we need to call the following:
@@ -16,6 +33,14 @@ To let the framework know what dialogue can be used for a specific unit we need 
 
 	* _unit [Object]: the unit or object
 	* _dialogue_id_array [Array, String]: an array of dialogue_ids or a dialogue_id that the unit can use.
+
+or
+
+	[_unit,_dialogue_id] call pr0_fnc_dialogue_removeDataSet;
+	[_unit,_dialogue_id] call pr0_fnc_dialogue_addDataSet;
+
+	* _unit [Object]: the unit or object
+	* _dialogue_id [String]: dialogue_id that the unit can use.
 
 ## Starting a conversation
 To start a conversation between two units you use:
@@ -26,23 +51,27 @@ To start a conversation between two units you use:
 	* _unit_2 [Object]: unit who is talking to _unit_1. (can't be the player, player is always _unit_1)
 	* _node_id[String]: The ID of the conversation you want to play
 	* _script[Script](optional): Script you like to execute after the conversation is over (or aborted)
+		params["_unit_1 ","_unit_2 ","_args"];
 	* _args[Any](optional): Arguments you like to pass to all scripts that are run inside the conversation
 
-Before we can start a dialogue we need to tell the framework what dialogue we want to use. This is done in two steps:
-
 # Creating custom dialogues
-All dialogue is stored in an array which we call the dialogue_array and has an equal **dialogue_id**. Inside this dialogue_array are one ore more nodes. a node has a **node_id** and a array of sentences. The array of sentences is placed in an script, to allow for customization on run-time. A node can look like the following:
+All dialogue is stored in an array which we call the dialogue and has an equal **dialogue_id**. Inside this dialogue are one ore more nodes. a node has a **node_id** and a array of actions. The array of actionsis placed in an script, to allow for customization on run-time. A node can look like the following:
 
 	["node_id",{
+		params ["_unit_1","_unit_2","_arg"]
 		[
 			[TYPE_SENTENCE, "Hello, player", 2],
 			[TYPE_SENTENCE, "Hello, AI", 1],
-			[TYPE_JUMP_TO, "next_node_id"]
+			[TYPE_JUMP_TO, "next_node_id"],
+			[TYPE_EVENT_WALKED_AWAY,{
+				params ["_unit_1","_unit_2","_arg","_arg_event"];
+				_unit_1 setDamage _arg_event;
+			},1]
 		]
 	}]
 
-## Types
-every array inside the node needs to start with a type.
+## Action Types
+every action inside the node needs to start with a type.
 
 ### TYPE_SENTENCE
 Use this when you want to create a sentence.
@@ -104,8 +133,7 @@ There are a few events that can happen that causes the conversation to end. The 
 
 And are used as followed:
 
-	[TYPE_EVENT_XXX, _jump ,{script}, _args];
-	* _jump[String]: This is the converation_id (node_id) where the framework will jump to next
+	[TYPE_EVENT_XXX,{script}, _args];
 	* _script[Script](optional): Script that needs to be called when the question is asked
 	* _args[Any](optional): Arguments you like to pass too the _script 
 
