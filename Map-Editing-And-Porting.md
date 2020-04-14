@@ -45,7 +45,76 @@ We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red 
 ![](https://i.imgur.com/G7qTu3N.jpg)
 _Huron Cargo Containers and HEMTT Transports do not appear in-game like this. They are automatically replaced by faction templates._
 
-## 6 Adding Police Stations
+## 6 Placing Custom Patrol Routes
+1. Place a AAF Rifleman (`I_Soldier_F`) inside a location area  
+![image](https://user-images.githubusercontent.com/1453936/79266275-37cfa680-7e8f-11ea-8252-2c7a6cba6c59.png)  
+2. Disable special state on them like so:  
+![image](https://user-images.githubusercontent.com/1453936/79266359-59c92900-7e8f-11ea-8e9e-9d96b0b2d9a5.png)  
+Specifically you are disabling simulation so they don't move when the mission starts, before they are processed.  
+3. Give them a patrol route using move waypoints:  
+![image](https://user-images.githubusercontent.com/1453936/79266543-a280e200-7e8f-11ea-8a50-e45d8a07cc4f.png)  
+
+Notes:
+- Make sure each patrol route unit is in a separate group (they should be in their own group with no other units).
+- The starting unit must be within the location area, however the patrol waypoints need not be. Avoid waypoints that go too far from the location though it could cause the patrolling units to spawn in late when players approach the location. As a guide, stay within 250m from the location border edge.
+
+## 7 Placing Ambient Actions
+AI will perform ambient actions at locations when the are idle, or relaxing. When they switch to defensive postures they will not do them at all.
+
+### Shooting Range
+For automatic shooting range, place any of these targets down, with 35m of space in front of it:  
+![image](https://user-images.githubusercontent.com/1453936/79267786-a150b480-7e91-11ea-89bd-c57fb73693fb.png)  
+```
+TargetP_Inf_F
+TargetP_Inf_Acc2_F
+TargetP_Inf_Acc1_F
+TargetP_Inf2_F
+TargetP_Inf2_Acc2_F
+TargetP_Inf2_Acc1_F
+TargetP_Inf3_F
+TargetP_Inf3_Acc2_F
+TargetP_Inf3_Acc1_F
+TargetP_Inf4_F
+TargetP_Inf4_Acc2_F
+TargetP_Inf4_Acc1_F
+TargetP_HVT1_F
+TargetP_HVT2_F
+Target_F
+Land_Target_Oval_F
+```
+Alternatively, to make any object into a shooting range target, add this to the init field:  
+`this setVariable ['vin_target_range', [-30,0]];`  
+The numbers represent the position to shoot from, as distance and direction relative to the target model. You can determine these by looking at the translate widget while in local transform mode:  
+![image](https://user-images.githubusercontent.com/1453936/79268154-36ec4400-7e92-11ea-9e06-dfec94eb707f.png)  
+The green arrow points in positive distance, at 0 direction. So in the case of the image above an appropriate shooting position is either negative distance and 0 direction, or positive distance and 180 direction. Put another way: if you set the `vin_target_range` to `[1, 0]`, the green arrow would point towards the shooter, if you used `[-1,0]` the green arrow points in the direction the shooter is shooting.
+
+### Ambient Animations
+These define locations with associated ambient animations that soldiers can perform while they are in idle or relaxing state. Objects can be pre-registered with a set of markers and ambient animations so that it is enough to just place the object, and nothing more.  
+The current list is:
+```
+Land_PicnicTable_01_F
+Land_Wreck_CarDismantled_F
+Land_WoodenTable_02_large_F
+Land_CampingTable_F
+Land_CampingChair_V2_F
+Land_ChairPlastic_F
+Land_CampingChair_V1_F
+Land_CampingChair_V2_white_F
+```
+![image](https://user-images.githubusercontent.com/1453936/79272424-55097280-7e99-11ea-9454-2302b73e735a.png)  
+
+To define specific soldier positions and animations you can do this:
+1. Place an AAF Autorifleman (`I_soldier_AR_F`) inside a location area  
+2. Disable special states:  
+![image](https://user-images.githubusercontent.com/1453936/79266359-59c92900-7e8f-11ea-8e9e-9d96b0b2d9a5.png)  
+Specifically you are disabling simulation so they don't move when the mission starts, before they are processed.  
+3. Set Animation under Object: States:  
+![image](https://user-images.githubusercontent.com/1453936/79274074-e843a780-7e9b-11ea-9c29-8f96e21632d4.png)
+
+Any idle unit can now go to this position and play the specified animation.  
+![image](https://user-images.githubusercontent.com/1453936/79274558-a404d700-7e9c-11ea-84e2-6d766da133a5.png)
+
+## 8 Adding Police Stations
 ### TODO
 Some maps have buildings that do not already have spawn points for ammo boxes. These are required for police stations. You can not place Huron Cargo Containers here, because police stations are generated automatically in buildings defined in templates.
 
@@ -69,7 +138,7 @@ This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 
 `[_distRel, _dirRel, _zRel]`
 
-## 7 Important Notes
+## 9 Important Notes
 ### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
 ### Do not block roads if you place objects like H-Barriers, walls or cargo posts.
 ### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
@@ -77,7 +146,7 @@ This code can be used to get cylindrical coordinates for ammo box spawnpoints:
 ### Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
 ### You can place some objects like H-Barriers or fences, but you should NOT place hundreds of fences or walls. Try to choose locations that already have some natural/pre-placed objects around them, and only require minimal additional defences.
 
-## 8 Additional Notes
+## 10 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
 
 
