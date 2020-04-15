@@ -48,7 +48,7 @@ _Huron Cargo Containers and HEMTT Transports do not appear in-game like this. Th
 ## 6 Placing Custom Patrol Routes
 1. Place a AAF Rifleman (`I_Soldier_F`) inside a location area  
 ![image](https://user-images.githubusercontent.com/1453936/79266275-37cfa680-7e8f-11ea-8252-2c7a6cba6c59.png)  
-2. Disable special state on them like so:  
+2. Disable special state on them like so (NOTE: `Show Model` must be *ticked* unlike in the screenshot):  
 ![image](https://user-images.githubusercontent.com/1453936/79266359-59c92900-7e8f-11ea-8e9e-9d96b0b2d9a5.png)  
 Specifically you are disabling simulation so they don't move when the mission starts, before they are processed.  
 3. Give them a patrol route using move waypoints:  
@@ -105,38 +105,30 @@ Land_CampingChair_V2_white_F
 
 To define specific soldier positions and animations you can do this:
 1. Place an AAF Autorifleman (`I_soldier_AR_F`) inside a location area  
-2. Disable special states:  
+2. Disable special states (NOTE: `Show Model` must be *ticked* unlike in the screenshot):  
 ![image](https://user-images.githubusercontent.com/1453936/79266359-59c92900-7e8f-11ea-8e9e-9d96b0b2d9a5.png)  
 Specifically you are disabling simulation so they don't move when the mission starts, before they are processed.  
 3. Set Animation under Object: States:  
-![image](https://user-images.githubusercontent.com/1453936/79274074-e843a780-7e9b-11ea-9c29-8f96e21632d4.png)
-
+![image](https://user-images.githubusercontent.com/1453936/79274074-e843a780-7e9b-11ea-9c29-8f96e21632d4.png)  
 Any idle unit can now go to this position and play the specified animation.  
-![image](https://user-images.githubusercontent.com/1453936/79274558-a404d700-7e9c-11ea-84e2-6d766da133a5.png)
+![image](https://user-images.githubusercontent.com/1453936/79274558-a404d700-7e9c-11ea-84e2-6d766da133a5.png)  
 
 ## 8 Adding Police Stations
 ### TODO
 Some maps have buildings that do not already have spawn points for ammo boxes. These are required for police stations. You can not place Huron Cargo Containers here, because police stations are generated automatically in buildings defined in templates.
 
-This code can be used to get cylindrical coordinates for ammo box spawnpoints:
-
-`// Code to get the coordinates in cylindrical form`
-
-`_b = gBuilding;`
-
-`_o = cursorObject;`
-
-`_bPos = getPosATL _b;`
-
-`_oPos = getPosATL _o;`
-
-`_dirRel = (_bPos getDir _oPos) - (direction _b);`
-
-`_zRel = _oPos#2 - _bPos#2;`
-
-`_distRel = _bPos distance2D _oPos;`
-
-`[_distRel, _dirRel, _zRel]`
+This code can be used to get cylindrical coordinates for ammo box spawnpoints:  
+```sqf
+// Code to get the coordinates in cylindrical form
+_b = gBuilding;
+_o = cursorObject;
+_bPos = getPosATL _b;
+_oPos = getPosATL _o;
+_dirRel = (_bPos getDir _oPos) - (direction _b);
+_zRel = _oPos#2 - _bPos#2;
+_distRel = _bPos distance2D _oPos;
+[_distRel, _dirRel, _zRel]
+```
 
 ## 9 Important Notes
 ### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
