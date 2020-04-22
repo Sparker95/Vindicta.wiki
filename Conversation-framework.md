@@ -1,11 +1,17 @@
-# Say simple sentence
+There is two ways to create a sentence that is displayed on the screen.
+
+pr0_fnc_dialogue_createSimple - Useful for single sentences.
+
+pr0_fnc_dialogue_create - Used when you want to create complex conversations.
+
+# Say simple sentence (pr0_fnc_dialogue_createSimple)
 	[_unit_1, "_sentence", _loudness] call pr0_fnc_dialogue_createSimple;
 
 	* _unit_1 [Object]: unit who is talking	
 	* _sentence [String]: text to be spoken by unit
 	* _loudness [Float](optional): hearing distance multiplier default 1	
 
-# Creating coversation between two units
+# Creating coversation between two units (pr0_fnc_dialogue_create)
 There are four steps that need to be taken to make an conversation.
 
 ## Creating and registering a dialogue array
