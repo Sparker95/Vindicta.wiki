@@ -8,7 +8,7 @@ pr0_fnc_dialogue_create - Used when you want to create complex conversations.
 	[_unit_1, "_sentence", _loudness] call pr0_fnc_dialogue_createSimple;
 
 	* _unit_1 [Object]: unit who is talking	
-	* _sentence [String]: text to be spoken by unit
+	* _sentence [String, Array]: text to be spoken by unit, can be an array of strings (random one will be chosen). 
 	* _loudness [Float](optional): hearing distance multiplier default 1	
 
 # Creating coversation between two units (pr0_fnc_dialogue_create)
