@@ -20,5 +20,6 @@ Internal use:
 * [Development Setup](https://github.com/Sparker95/Project_0/wiki/Developer-Setup)
 * [Automated Release System](https://github.com/Sparker95/Vindicta/wiki/Automated-Release-System)
 * [GOAP](https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
+* [Dialogue framework](https://github.com/Sparker95/Vindicta/wiki/Conversation-framework)
 * [Undercover](https://github.com/Sparker95/Project_0.Stratis/wiki/Undercover)
 * [Commander](https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
