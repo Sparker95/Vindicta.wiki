@@ -25,4 +25,5 @@ Internal use:
 * [Commander](https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
 * [Setup-mission](https://github.com/Sparker95/Vindicta/wiki/Setup-mission)
 * [Faction-Creators-Guide](https://github.com/Sparker95/Vindicta/wiki/Faction-Creators-Guide)
+* [Creating-Faction-Templates](https://github.com/Sparker95/Vindicta/wiki/Creating-Faction-Templates)
 * [Commander](https://github.com/Sparker95/Project_0/wiki/GOAP-AI-Framework)
