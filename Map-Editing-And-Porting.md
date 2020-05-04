@@ -88,25 +88,76 @@ The green arrow points in positive distance, at 0 direction. So in the case of t
 
 ### Ambient Animations
 These define locations with associated ambient animations that soldiers can perform while they are in idle or relaxing state. Objects can be pre-registered with a set of markers and ambient animations so that it is enough to just place the object, and nothing more.  
-The current list is:
+The current list (as of 5/4/2020) is:
 ```
-Land_PicnicTable_01_F
-Land_Wreck_CarDismantled_F
-Land_WoodenTable_02_large_F
-Land_CampingTable_F
-Land_CampingChair_V2_F
-Land_ChairPlastic_F
+Campfire_burning_F
+FirePlace_burning_F
+Land_Airport_Tower_F
+Land_ArmChair_01_F
+Land_Bench_01_F
+Land_Bench_02_F
+Land_Bench_03_F
+Land_Bench_04_F
+Land_Bench_05_F
+Land_Campfire_F
 Land_CampingChair_V1_F
+Land_CampingChair_V2_F
 Land_CampingChair_V2_white_F
+Land_CampingChair_V2_white_F
+Land_Cargo_HQ_V1_F
+Land_Cargo_HQ_V2_F
+Land_Cargo_HQ_V3_F
+Land_Cargo_Patrol_V1_F
+Land_Cargo_Patrol_V2_F
+Land_Cargo_Patrol_V3_F
+Land_Cargo_Tower_V1_F
+Land_Cargo_Tower_V2_F
+Land_Cargo_Tower_V3_F
+Land_ChairPlastic_F
+Land_ChairWood_F
+Land_Dome_Big_F
+Land_FieldToilet_F
+Land_FirePlace_F
+Land_GymBench_01_F
+Land_Hangar_F
+Land_HBarrierWall_corner_F
+Land_HBarrierWall4_F
+Land_HBarrierWall6_F
+Land_i_Barracks_V1_F
+Land_i_Barracks_V2_F
+Land_Medevac_HQ_V1_F
+Land_MedicalTent_01_aaf_generic_closed_F
+Land_MedicalTent_01_aaf_generic_open_F
+Land_MedicalTent_01_digital_closed_F
+Land_MilOffices_V1_F
+Land_OfficeChair_01_F
+Land_PicnicTable_01_F
+Land_Radar_F
+Land_Radar_Small_F
+Land_RattanChair_01_F
+Land_Sink_F
+Land_Sleeping_bag_blue_F
+Land_Sleeping_bag_brown_F
+Land_Sleeping_bag_F
+Land_Sun_chair_F
+Land_Sun_chair_green_F
+Land_TBox_F
+Land_TentA_F
+Land_TentDome_F
+Land_TentHangar_V1_F
+Land_ToiletBox_F
+Land_u_Barracks_V2_F
+Land_WoodenTable_02_large_F
 ```
 ![image](https://user-images.githubusercontent.com/1453936/79272424-55097280-7e99-11ea-9454-2302b73e735a.png)  
 
 To define specific soldier positions and animations you can do this:
-1. Place an AAF Autorifleman (`I_soldier_AR_F`) inside a location area  
-2. Disable special states (NOTE: `Show Model` must be *ticked* unlike in the screenshot):  
+1. Enable 3den Enhanced mod (warning: this can bloat the sqm size significantly, it isn't confirmed if the animations remain after you remove the mod and resave)
+2. Place an AAF Autorifleman (`I_soldier_AR_F`) inside a location area  
+3. Disable special states (NOTE: `Show Model` must be *ticked* unlike in the screenshot):  
 ![image](https://user-images.githubusercontent.com/1453936/79266359-59c92900-7e8f-11ea-8e9e-9d96b0b2d9a5.png)  
 Specifically you are disabling simulation so they don't move when the mission starts, before they are processed.  
-3. Set Animation under Object: States:  
+4. Set Animation under Object: States:  
 ![image](https://user-images.githubusercontent.com/1453936/79274074-e843a780-7e9b-11ea-9c29-8f96e21632d4.png)  
 Any idle unit can now go to this position and play the specified animation.  
 ![image](https://user-images.githubusercontent.com/1453936/79274558-a404d700-7e9c-11ea-84e2-6d766da133a5.png)  
@@ -129,12 +180,13 @@ _distRel = _bPos distance2D _oPos;
 ```
 
 ## 9 Important Notes
-### Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
-### Do not block roads if you place objects like H-Barriers, walls or cargo posts.
-### Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
-### Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
-### Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
-### You can place some objects like H-Barriers or fences, but you should NOT place hundreds of fences or walls. Try to choose locations that already have some natural/pre-placed objects around them, and only require minimal additional defences.
+* **Save the scenario as text not binary**. Git doesn't handle binary objects as well as text.
+* Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
+* Do not block roads if you place objects like H-Barriers, walls or cargo posts.
+* Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
+* Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
+* Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
+* You can place some objects like H-Barriers or fences, but you should NOT place hundreds of fences or walls. Try to choose locations that already have some natural/pre-placed objects around them, and only require minimal additional defences.
 
 ## 10 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
