@@ -2,9 +2,12 @@
 
 ## 1 Setup
 1. Create a new branch from _development_
-2. Rename or duplicate – then rename – the default _Vindicta.Altis_ folder
-3. Copy _mission.Template.sqm_ into the folder and rename it to _mission.sqm_
-4. Load the mission in the editor. If you can NOT load it, or if it loads the wrong terrain, you have made a mistake!
+2. Add your map to the devsetup.bat file and run it again
+
+What it should do is =
+- Rename or duplicate – then rename – the default _Vindicta.Altis_ folder
+- Copy _mission.Template.sqm_ into the folder and rename it to _mission.sqm_
+- Load the mission in the editor. If you can NOT load it, or if it loads the wrong terrain, you have made a mistake!
 
 ## 2 Setting Up Location Sectors Modules
 Location sectors are locations, like: Cities, outposts, bases, airfields, and roadblocks. You should create some of all of those to make a good Vindicta map. Roadblocks are procedurally created or player-created, they are not placed in the editor. 
