@@ -8,18 +8,17 @@ Navigate to **Templates/Factions** and make a copy of **NATO.sqf**. Make sure to
 ## Editing Units
 Let's take a look at the first part of the file: infantry classnames.
 
-`_inf = [];`
+```
+_inf = [];
+_inf resize T_INF_SIZE;
+_inf set [T_INF_DEFAULT,  ["B_Soldier_F"]]; // = 0 Default if nothing found
+_inf set [T_INF_SL, ["B_Soldier_SL_F"]]; // = 1
+_inf set [T_INF_TL, ["B_Soldier_TL_F"]]; // = 2
+```
 
-`_inf resize T_INF_SIZE;`
-
-`_inf set [T_INF_DEFAULT,  ["B_Soldier_F"]]; // = 0 Default if nothing found`
-
-`_inf set [T_INF_SL, ["B_Soldier_SL_F"]]; // = 1`
-
-`_inf set [T_INF_TL, ["B_Soldier_TL_F"]]; // = 2`
-
-You should ignore the first unit, _T_INF_DEFAULT_, and start editing at _T_INF_SL_.
-
+Specify all the entries.
+Default unit must be some unarmed unit or rifleman of same set of units as used in this faction.
+Specify as many units as you can. if there is no specific unit type in this faction which suits this unit type, specify the most suitable unit. Functionality for not-specified unit types is currently missing.
 
 ## Editing a Classname
 
@@ -29,26 +28,24 @@ Example:
 
 `_inf set [T_INF_TL, ["B_Soldier_TL_F"]];`
 
-## Inheritance
-Default templates inherit vehicle classes from the default template:
+You can specify several class names, in this case specific class name will be chosen randomly:
 
-`_veh = +(tDefault select T_VEH);`
+`_inf set [T_INF_TL, ["B_Soldier_TL_F", "someOtherClassName"]];`
 
-You can change this by changing this line to:
+You can also specify class names with weights. Specific class name will be chosen randomly, but this time all class names have not equal chance, but with specified weight.
 
-`_veh = [];`
-
-**NOTE:** This will result in errors if required units are not set (i.e. commented out). 
-
+`_inf set [T_INF_TL, ["B_Soldier_TL_F", 3, "someOtherClassName", 1]];`
 
 ## Changing Display Names For The Map UI
 You can rename classes for the Map UI, in case you have added a vehicle that does not match its description. Let's take a look at the names in **NATO.sqf**. Here is the line for the IFV:
 
 `//(T_NAMES select T_VEH) set [T_VEH_IFV, "IFV"];`
 
-Uncomment the line and rename it. I'm going to rename it "Offroad":
+Uncomment the line and rename it. I'm going to rename it "Something":
 
-`(T_NAMES select T_VEH) set [T_VEH_IFV, "Offroad"];`
+`(T_NAMES select T_VEH) set [T_VEH_IFV, "Something"];`
+
+Note that you should not rename things without a reason. AI in our mission reasons about units and vehicles based on how they are classified. So if you classify an offroad as a tank and rename tank type to offroad - don't expect anything to make sense in AI logic or in UI.
 
 ## Important Notes
 * For clarity, do not delete any lines. Instead comment out unused classes.
