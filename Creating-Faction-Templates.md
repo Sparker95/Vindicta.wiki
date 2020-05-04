@@ -16,9 +16,11 @@ _inf set [T_INF_SL, ["B_Soldier_SL_F"]]; // = 1
 _inf set [T_INF_TL, ["B_Soldier_TL_F"]]; // = 2
 ```
 
-Specify all the entries.
 Default unit must be some unarmed unit or rifleman of same set of units as used in this faction.
-Specify as many units as you can. if there is no specific unit type in this faction which suits this unit type, specify the most suitable unit. Functionality for not-specified unit types is currently missing.
+
+If there is no specific unit type in this faction which suits this unit type, specify the most suitable unit.
+
+Currently we don't support missing entries, therefore you should specify all of them.
 
 ## Editing a Classname
 
