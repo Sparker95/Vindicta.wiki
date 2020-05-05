@@ -41,4 +41,4 @@ You can rebuild the documents yourself with \Batch\NaturalDocs.bat . You must in
 
 ## Logging
 The project uses a custom mod for logging (arma-ostream, installed as part of the requirements above). This separates out logging from different modules into different rpt files.
-Log Expert is a program that can help with viewing the logs: http://www.log-expert.de/
+Log Expert is a program that can help with viewing the logs: https://github.com/zarunbal/LogExpert
