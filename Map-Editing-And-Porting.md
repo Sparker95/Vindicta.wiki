@@ -37,11 +37,25 @@ Use them whenever the default shapes of a location sector do not allow you to cr
 
 **NOTE:** You should set the alpha value of the marker to 0 after you're done, so that it does not show in the final mission.
 
-## 5 Placing Spawn Points For Ammo Boxes and Vehicles
-We use the **Huron Cargo Container** (_B_Slingload_01_Cargo_F_) (circled in red below) to mark spawn points for ammo boxes, and the **HEMTT Transport** (_B_Truck_01_transport_F_) to mark spawn points for vehicles. 
+## 5 Placing Spawn Points
 
-![](https://i.imgur.com/G7qTu3N.jpg)
-_Huron Cargo Containers and HEMTT Transports do not appear in-game like this. They are automatically replaced by faction templates._
+### Ammo Boxes
+**Huron Cargo Container** (`B_Slingload_01_Cargo_F`) (circled in red below) to marks spawn points for ammo boxes.
+![image](https://user-images.githubusercontent.com/1453936/82727472-b1ef1880-9ce2-11ea-97bc-441adf775531.png)
+
+### Ground Vehicles
+**HEMTT Transport** (`B_Truck_01_transport_F`) marks spawn points for ground vehicles.
+![image](https://user-images.githubusercontent.com/1453936/82727577-3b064f80-9ce3-11ea-900c-c7cd06b77ddb.png)
+
+### Helicopters
+The default helipads mark spawn points for helicopters. Stick to the non-specialized ones in general. Helipads that are part of the base map will also be used automatically, so additional ones may not be necessary.
+You should probably aim to have 4 or so for a main airfield, and 1-3 for auxiliary ones.
+Valid helipads are `Land_HelipadCircle_F`, `Land_HelipadCivil_F`, `Land_HelipadEmpty_F`, `Land_HelipadRescue_F`, `Land_HelipadSquare_F`.
+![image](https://user-images.githubusercontent.com/1453936/82727624-8d477080-9ce3-11ea-9f14-e0972602d1dd.png)
+
+### Static Weapons
+The **XM312** (`B_HMG_01_F`) and **XM312 (High)** (`B_HMG_01_high_F`) mark spawn points for static weapons.
+![image](https://user-images.githubusercontent.com/1453936/82727438-853b0100-9ce2-11ea-881d-051e2074df88.png)
 
 ## 6 Placing Custom Patrol Routes
 1. Place a AAF Rifleman (`I_Soldier_F`) inside a location area  
