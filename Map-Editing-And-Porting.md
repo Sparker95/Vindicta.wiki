@@ -12,7 +12,7 @@ Look at existing maps, like Altis, to see how location sectors are set up.
 
 **NOTE:** Location sectors are part of the Vindicta addon, so you need to have it loaded to be able to place and edit them in the editor.
 
-![](https://i.imgur.com/g33OSgd.jpg)
+![](https://i.imgur.com/g33OSgd.jpg)  
 _What the location sector edit window looks like for a city._
 
 Ignore all settings except for:
@@ -31,30 +31,35 @@ Allowed areas are invisible markers that create an area that allows players to p
 
 ![](https://i.imgur.com/Zi3Xjps.jpg)
 
-To work, the center of an allowed area **(**1: **circled in blue)** needs to be inside the location sector's area (**2: **outlined in red). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
+To work, the center of an allowed area (**1: circled in blue**) needs to be inside the location sector's area (**2: outlined in red**). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
 Use them whenever the default shapes of a location sector do not allow you to create an "incognito" area for players to pass through. For example, if a road should reasonably be "public" and not part of a military base or outpost.
 
 **NOTE:** You should set the alpha value of the marker to 0 after you're done, so that it does not show in the final mission.
 
 ## 5 Placing Spawn Points
+Spawning of some objects can be customized to provide more consistent or realistic behaviour.  
+This is done by placing certain object types on the map to mark positions.  
+These objects *must* be within the location border. Those outside will be ignored and will just appear in game as objects.
 
 ### Ammo Boxes
-**Huron Cargo Container** (`B_Slingload_01_Cargo_F`) (circled in red below) to marks spawn points for ammo boxes.
+**Huron Cargo Container** (`B_Slingload_01_Cargo_F`) (circled in red below) marks spawn points for ammo boxes.  
 ![image](https://user-images.githubusercontent.com/1453936/82727472-b1ef1880-9ce2-11ea-97bc-441adf775531.png)
 
 ### Ground Vehicles
-**HEMTT Transport** (`B_Truck_01_transport_F`) marks spawn points for ground vehicles.
+**HEMTT Transport** (`B_Truck_01_transport_F`) marks spawn points for ground vehicles.  
 ![image](https://user-images.githubusercontent.com/1453936/82727577-3b064f80-9ce3-11ea-900c-c7cd06b77ddb.png)
 
 ### Helicopters
-The default helipads mark spawn points for helicopters. Stick to the non-specialized ones in general. Helipads that are part of the base map will also be used automatically, so additional ones may not be necessary.
-You should probably aim to have 4 or so for a main airfield, and 1-3 for auxiliary ones.
-Valid helipads are `Land_HelipadCircle_F`, `Land_HelipadCivil_F`, `Land_HelipadEmpty_F`, `Land_HelipadRescue_F`, `Land_HelipadSquare_F`.
+Helipads mark spawn points for helicopters. Stick to the non-specialized ones in general.  
+Helipads that are part of the base map will be used automatically, so additional ones may not be necessary.  
+You should probably aim to have 4 or so for a main airfield, and 1-3 for auxiliary ones.  
+Valid helipads are `Land_HelipadCircle_F`, `Land_HelipadCivil_F`, `Land_HelipadEmpty_F`, `Land_HelipadRescue_F`, `Land_HelipadSquare_F`.  
 ![image](https://user-images.githubusercontent.com/1453936/82727624-8d477080-9ce3-11ea-9f14-e0972602d1dd.png)
 
 ### Static Weapons
-The **XM312** (`B_HMG_01_F`) and **XM312 (High)** (`B_HMG_01_high_F`) mark spawn points for static weapons.
+Static Weapons will spawn in certain predefined building positions, however it may be desirable to specify positions on the ground as well.  
+The **XM312** (`B_HMG_01_F`) and **XM312 (High)** (`B_HMG_01_high_F`) mark spawn points for static weapons.  
 ![image](https://user-images.githubusercontent.com/1453936/82727438-853b0100-9ce2-11ea-881d-051e2074df88.png)
 
 ## 6 Placing Custom Patrol Routes
@@ -196,11 +201,10 @@ _distRel = _bPos distance2D _oPos;
 ## 9 Important Notes
 * **Save the scenario as text not binary**. Git doesn't handle binary objects as well as text.
 * Make sure vehicles can quickly reach roads. Place them so that a 3 year-old without hands would be able to drive the vehicle to the road without looking. The AI will otherwise get stuck.
-* Do not block roads if you place objects like H-Barriers, walls or cargo posts.
+* Do not block roads if you place objects like H-Barriers, walls or cargo posts. It is best to leave a good border *around* roads as well.  
 * Spawn points for static weapons are created automatically on large military cargo towers and military cargo posts.
-* Place at least two Huron Cargo Containers per outpost, base, or airport; preferrably more.
+* Place at least two Huron Cargo Containers per outpost, base, or airport; preferably more.
 * Right now you should have at least one airport per map, as the enemy can only get reinforcements through airports.
-* You can place some objects like H-Barriers or fences, but you should NOT place hundreds of fences or walls. Try to choose locations that already have some natural/pre-placed objects around them, and only require minimal additional defences.
 
 ## 10 Additional Notes
 * The Altis map's allowedareas are all named "Syrta Checkpoint". Ignore that. The name field is unused.
