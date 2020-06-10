@@ -1,4 +1,4 @@
-# Welcome to the Project_0 wiki
+# Welcome to the Vindicta wiki
 
 This wiki is being worked on and is not a really early stage.
 
