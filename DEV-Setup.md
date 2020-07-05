@@ -1,3 +1,16 @@
+## Repository
+1. Run `devsetup.ps1` in repository root.
+
+## Folder structure
+`src` - all mission source code. Treat it same as you would treat a `MyMissionName.Altis` folder of your custom mission.
+
+`Vindicta-Addon` - files for the addon part of our project.
+
+`Vindicta.Altis`, `Vindicta.Malden`, and similar folders - these folders must be opened with Arma editor as if they were actual missions. Don't put anything else there manually, it won't be added to the created PBO files.
+
+If you need to add files to mission root (such as `Vindicta.MapName` folder), you must edit `devsetup.ps1` and `tools\builder\config.json`. If you don't do so, they won't be added to the created mission PBO files. Adding these files might be needed because Arma or certain addons expect certain files to be in mission root, such as `init.sqf`, `description.ext`, `cba_settings.sqf` and similar.
+Make sure you don't commit changes to .sqm files if you don't intend to change them!
+
 ## VS Code
 1. Get VS Code: https://code.visualstudio.com/
 2. Install extensions (using the Extensions tab on the left) SQF Language and SQFLint:  
@@ -13,14 +26,11 @@ You can run unit tests, including compiling classes, directly in VSCode (using [
 * exclusions to help SQF-lint ignore some false positives
 * tasks for a few things, including copying around the sqm file, building the PBO, and running test code
 
-##  Setup project and addons for development
+##  Debugging addons
 1. Load all mods here: https://steamcommunity.com/sharedfiles/filedetails/?id=1729568870
-2. Get the mission here: https://github.com/Sparker95/Vindicta
-3. Run `devsetup.ps1` in the root directory
-3. **Disable BattlEye**  
 ![Annotation 2019-05-18 132848](https://user-images.githubusercontent.com/1453936/57969853-42797700-7972-11e9-9d9d-d1cb7ce885d4.png)
-4. ### **Disable BattlEye!**
-5. Don't dare to step into SQF territory without Arma Debug Engine armed. Just don't.
+2. ### **Disable BattlEye!**
+3. Don't dare to step into SQF territory without Arma Debug Engine armed. Just don't.
 
 ## Building the mission PBOs only
 1. Run `builsMissions.ps1`in project root.
