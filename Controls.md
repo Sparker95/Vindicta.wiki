@@ -1,3 +1,0 @@
-# Keyboard shortcuts
-
-# GUI's
