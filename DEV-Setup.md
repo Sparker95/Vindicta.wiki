@@ -2,14 +2,21 @@
 1. Run `devsetup.ps1` in repository root.
 
 ## Folder structure
-`src` - all mission source code. Treat it same as you would treat a `MyMissionName.Altis` folder of your custom mission.
+`src` - This folder contains all mission source code. Treat it same as you would treat a `MyMissionName.Altis` folder of your custom mission.
 
-`Vindicta-Addon` - files for the addon part of our project.
+`Vindicta-Addon` - This folder contains files for the addon part of our project.
 
-`Vindicta.Altis`, `Vindicta.Malden`, and similar folders - these folders must be opened with Arma editor as if they were actual missions. Don't put anything else there manually, it won't be added to the created PBO files.
+`Vindicta.Altis`, `Vindicta.Malden`, etc - These folders must be opened with Arma editor as if they were actual missions. Don't put anything else there manually, it won't be added to the created PBO files.
 
+### Adding files to mission root
 If you need to add files to mission root (such as `Vindicta.MapName` folder), you must edit `devsetup.ps1` and `tools\builder\config.json`. If you don't do so, they won't be added to the created mission PBO files. Adding these files might be needed because Arma or certain addons expect certain files to be in mission root, such as `init.sqf`, `description.ext`, `cba_settings.sqf` and similar.
 Make sure you don't commit changes to .sqm files if you don't intend to change them!
+
+### Adding new maps
+Just create a folder named `Vindicta.mapName` in repository root and add a `mission.sqm` there. The build script will take care of everything else. No config editing is required.
+
+### How folder structure works
+When you run `devsetup.ps1`, symbolic links are created from all `Vindicta.mapName\src` folders to `src` folder. Files such as `description.ext` and similar just contain a preprocessor `#include` command to include `src\description.ext` into them. With this approach we can open, edit and run all maps in the Arma mission editor.
 
 ## VS Code
 1. Get VS Code: https://code.visualstudio.com/
@@ -41,6 +48,8 @@ You can run unit tests, including compiling classes, directly in VSCode (using [
 2. Run `tools\Builder\buildAddons.ps1`
 3. The folder with created addon is `_build\addon\Vindicta`, it can be uploaded to Workshop or loaded as an addon with Arma launcher.
 4. If you edit only the files in `Vindicta-Addon`, you can skip step 1 on following builds, but it must be run at least once.
+
+
 
 ## Source Code Documentation
 You can access the .html documents for all our functions in \Docs\HTML folder. This should be your main source of information about function arguments.
