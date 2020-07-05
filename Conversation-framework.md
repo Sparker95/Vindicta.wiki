@@ -1,3 +1,5 @@
+# OUTDATED
+
 There is two ways to create a sentence that is displayed on the screen.
 
 pr0_fnc_dialogue_createSimple - Useful for single sentences.
