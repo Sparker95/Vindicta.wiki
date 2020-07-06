@@ -1,4 +1,4 @@
-## Repository
+## Repository setup
 1. Run `devsetup.ps1` in repository root.
 
 ## Folder structure
@@ -7,6 +7,9 @@
 `Vindicta-Addon` - This folder contains files for the addon part of our project.
 
 `Vindicta.Altis`, `Vindicta.Malden`, etc - These folders must be opened with Arma editor as if they were actual missions. Don't put anything else there manually, it won't be added to the created PBO files.
+
+### Updating `stringtable.xml`
+`stringtable.xml` is located in `configs` folder. If you want to edit it, change it there. For changes to take effect, run `updateStringtable.ps1` file, it will copy `stringtable.xml` to all mission folders.
 
 ### Adding files to mission root
 If you need to add files to mission root (such as `Vindicta.MapName` folder), you must edit `devsetup.ps1` and `tools\builder\config.json`. If you don't do so, they won't be added to the created mission PBO files. Adding these files might be needed because Arma or certain addons expect certain files to be in mission root, such as `init.sqf`, `description.ext`, `cba_settings.sqf` and similar.
