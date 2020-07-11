@@ -1,5 +1,8 @@
 ## Repository setup
-1. Run `devsetup.ps1` in repository root.
+1. If it's first time you run powershell scripts, you must allow powershell to run scripts on your computer. To do this, open powershell and type:
+`set-executionpolicy -Scope CurrentUser -ExecutionPolicy Bypass`
+You only need to do it once at your computer.
+2. Run `devsetup.ps1` in repository root.
 
 ## Folder structure
 `src` - This folder contains all mission source code. Treat it same as you would treat a `MyMissionName.Altis` folder of your custom mission.
