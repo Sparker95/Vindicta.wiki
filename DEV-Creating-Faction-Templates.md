@@ -20,7 +20,7 @@ Default unit must be some unarmed unit or rifleman of same set of units as used 
 
 If there is no specific unit type in this faction which suits this unit type, specify the most suitable unit.
 
-Currently we don't support missing entries, therefore you should specify all of them.
+Missing entries are supported. So for instance if some faction has no HMG or helicopter, don't specify it. The resulting entry in the array must be `nil` in this case.
 
 ## Editing a Classname
 
