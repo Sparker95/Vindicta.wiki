@@ -38,17 +38,6 @@ You can also specify class names with weights. Specific class name will be chose
 
 `_inf set [T_INF_TL, ["B_Soldier_TL_F", 3, "someOtherClassName", 1]];`
 
-## Changing Display Names For The Map UI
-You can rename classes for the Map UI, in case you have added a vehicle that does not match its description. Let's take a look at the names in **NATO.sqf**. Here is the line for the IFV:
-
-`//(T_NAMES select T_VEH) set [T_VEH_IFV, "IFV"];`
-
-Uncomment the line and rename it. I'm going to rename it "Something":
-
-`(T_NAMES select T_VEH) set [T_VEH_IFV, "Something"];`
-
-Note that you should not rename things without a reason. AI in our mission reasons about units and vehicles based on how they are classified. So if you classify an offroad as a tank and rename tank type to offroad - don't expect anything to make sense in AI logic or in UI.
-
 ## Important Notes
 * For clarity, do not delete any lines. Instead comment out unused classes.
 * Keep in mind that there is an enemy progression from MRAPs to IFVs/APCs to tanks. If your template is not going to have tanks try to replace those with something equivalent.
