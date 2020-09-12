@@ -19,7 +19,7 @@ If you need to add files to mission root (such as `Vindicta.MapName` folder), yo
 Make sure you don't commit changes to .sqm files if you don't intend to change them!
 
 ### Adding new maps
-Just create a folder named `Vindicta.mapName` in repository root and add a `mission.sqm` there. The build script will take care of everything else. No config editing is required.
+Just create a folder named `Vindicta.mapName` in repository root and add a `mission.sqm` there, then run devsetup.ps1 again. No config editing is required to add a new map for the build script to recognize it.
 
 ### How folder structure works
 When you run `devsetup.ps1`, symbolic links are created from all `Vindicta.mapName\src` folders to `src` folder. Files such as `description.ext` and similar just contain a preprocessor `#include` command to include `src\description.ext` into them. With this approach we can open, edit and run all maps in the Arma mission editor.
