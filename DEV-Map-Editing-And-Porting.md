@@ -171,6 +171,7 @@ Land_WoodenTable_02_large_F
 ![image](https://user-images.githubusercontent.com/1453936/79272424-55097280-7e99-11ea-9454-2302b73e735a.png)  
 
 To define specific soldier positions and animations you can do this:
+**WARNING: this is a WIP feature and doesn't work right now**. Ambient animations defined by objects mentioned above work however.
 1. Enable 3den Enhanced mod (warning: this can bloat the sqm size significantly, it isn't confirmed if the animations remain after you remove the mod and resave)
 2. Place an AAF Autorifleman (`I_soldier_AR_F`) inside a location area  
 3. Disable special states (NOTE: `Show Model` must be *ticked* unlike in the screenshot):  
