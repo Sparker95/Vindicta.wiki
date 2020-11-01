@@ -20,7 +20,8 @@ Make sure you don't commit changes to .sqm files if you don't intend to change t
 
 ### Adding new maps
 Create a folder which follows pattern `Vindicta*.mapName` in repository root and add a `mission.sqm` there, then run devsetup.ps1 again.
-After that add new configuration entry to `tools/builder/config.json` `missionFolders` array. Values have the following meaning:
+After that add new configuration entry to `tools/builder/config.json` `missionFolders` array:
+Values have the following meaning:
 * `folder` - Must directly match to the folder name within repository root.
 * `CfgMissionsEntry` - the CfgMissions class name, which will be used for server rotation.
 * `mapName` - Map name in the game, same as the map name in folder name.
