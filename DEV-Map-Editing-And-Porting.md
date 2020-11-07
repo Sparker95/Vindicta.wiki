@@ -56,6 +56,10 @@ You should probably aim to have 4 or so for a main airfield, and 1-3 for auxilia
 Valid helipads are `Land_HelipadCircle_F`, `Land_HelipadCivil_F`, `Land_HelipadEmpty_F`, `Land_HelipadRescue_F`, `Land_HelipadSquare_F`.  
 ![image](https://user-images.githubusercontent.com/1453936/82727624-8d477080-9ce3-11ea-9f14-e0972602d1dd.png)
 
+### Boats in cities
+**Motorboat** (`C_Boat_Civil_01_F`) marks spawn positions for civilian boats. This works only in cities now.
+NOTE that you should rather specify boat spawn positions for pier objects. That's how it is implemented for most of the maps.
+
 ### Static Weapons
 Static Weapons will spawn in certain predefined building positions, however it may be desirable to specify positions on the ground as well.  
 The **XM312** (`B_HMG_01_F`) and **XM312 (High)** (`B_HMG_01_high_F`) mark spawn points for static weapons.  
