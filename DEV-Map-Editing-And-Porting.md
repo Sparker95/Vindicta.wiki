@@ -1,7 +1,7 @@
 # How To Port Or Modify Maps For Vindicta
 
 ## 1 Setup
-TODO
+Check here how to add new maps: https://github.com/Sparker95/Vindicta/wiki/DEV-Setup#adding-new-maps
 
 ## 2 Setting Up Location Sectors Modules
 Location sectors are locations, like: Cities, outposts, bases, airfields, and roadblocks. You should create some of all of those to make a good Vindicta map. Roadblocks are procedurally created or player-created, they are not placed in the editor. 
