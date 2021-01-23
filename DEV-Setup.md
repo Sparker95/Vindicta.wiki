@@ -65,7 +65,7 @@ You can run unit tests, including compiling classes, directly in VSCode (using [
 
 
 
-## Source Code Documentation
+## Source Code Documentation (outdated!)
 You can access the .html documents for all our functions in \Docs\HTML folder. This should be your main source of information about function arguments.
 We use Natural Docs to generate documentation for functions: https://www.naturaldocs.org/
 You can rebuild the documents yourself with \Batch\NaturalDocs.bat . You must install Natural Docs on your PC prior to that and add it to your PATH.
