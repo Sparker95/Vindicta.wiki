@@ -30,11 +30,9 @@ Allowed areas are invisible markers that create an area that allows players to p
 
 ![](https://i.imgur.com/Zi3Xjps.jpg)
 
-To work, the center of an allowed area (**1: circled in blue**) needs to be inside the location sector's area (**2: outlined in red**). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
+To work, the center of an allowed area (**1: circled in blue**) needs to be inside the location sector's area (**2: outlined in red**). The name of the marker must match pattern `allowedarea*`, where `*` means any string (`allowedarea_1`, `allowedarea_airport_main_123`, ...). We use them when a location sector's shape can not be changed to not encompass a nearby road, if that road should not be part of the outpost/base/airfield. 
 
 Use them whenever the default shapes of a location sector do not allow you to create an "incognito" area for players to pass through. For example, if a road should reasonably be "public" and not part of a military base or outpost.
-
-**NOTE:** You should set the alpha value of the marker to 0 after you're done, so that it does not show in the final mission.
 
 ## 5 Placing Spawn Points
 Spawning of some objects can be customized to provide more consistent or realistic behaviour.  
